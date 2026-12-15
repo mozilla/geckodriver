@@ -1,0 +1,17 @@
+name: "SSDLC: Generate SBOM"
+
+on:
+  release:
+    types: [published]
+
+permissions: {}
+
+jobs:
+  sbom:
+    name: Generate SBOM
+    permissions:
+      contents: write # Submit the SBOM to the dependency graph
+      actions: read # Let the reusable workflow upload the SBOM as a workflow artifact
+    uses: mozilla/ssdlc-actions/.github/workflows/ssdlc-sbom.yml@5cc2b20e42d53d1643853f12244fbec9ed2f2e0c
+    with:
+      sbom_name: ${{ github.event.release.tag_name || github.sha }}
